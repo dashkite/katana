@@ -4,7 +4,7 @@ cat = detach Array::concat
 reverse = detach Array::reverse
 
 normalize = ( f ) ->
-  ( g, it ) -> f g, 
+  ( g, it ) -> f g,
     if it? then Array.from it else []
 
 apply = ( f ) -> ( ax ) -> f.apply null, ax
@@ -12,9 +12,9 @@ apply = ( f ) -> ( ax ) -> f.apply null, ax
 push = curry normalize ( f, stack ) ->
   k = f.length
   do pipe [
-    -> stack[-k..] 
+    -> stack[ -k.. ]
     apply f
-    ( item ) -> 
+    ( item ) ->
       stack.push item
       stack
   ]
@@ -22,15 +22,15 @@ push = curry normalize ( f, stack ) ->
 pop = curry normalize ( f, stack ) ->
   k = f.length
   do pipe [
-    -> stack[-k..]
+    -> stack[ -k.. ]
     apply f
-    -> stack[...-k]
+    -> stack[ ...-k ]
   ]
 
 peek = curry normalize ( f, stack ) ->
   k = f.length
   do pipe [
-    -> stack[-k..]
+    -> stack[ -k.. ]
     apply f
     -> stack
   ]
@@ -38,13 +38,13 @@ peek = curry normalize ( f, stack ) ->
 poke = curry normalize ( f, stack ) ->
   k = f.length
   do pipe [
-    -> stack[-k..]
+    -> stack[ -k.. ]
     apply f
-    ( item ) -> 
-      stack = stack[...-k]
+    ( item ) ->
+      stack = stack[ ...-k ]
       stack.push item
       stack
-      
+
   ]
 
 replace = poke
@@ -57,7 +57,7 @@ up = ([ rest..., last ]) ->
 down = ([ first, rest... ]) ->
   [ rest..., first ]
 
-swap = ([rest..., second, first ]) ->
+swap = ([ rest..., second, first ]) ->
   [ rest..., first, second ]
 
 copy = ([ rest..., first ]) ->
@@ -70,10 +70,10 @@ flatten = ([ rest..., first ]) ->
     cat rest, reverse Array.from first
   else
     [ rest..., first ]
-      
+
 stack = ( items ) -> [ items ]
 
-export { 
+export {
   push
   pop
   peek
