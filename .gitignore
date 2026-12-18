@@ -4,3 +4,5 @@ build
 *.log
 
 pnpm-lock.yaml
+.dust-bunny/
+.agents/teamwork/
